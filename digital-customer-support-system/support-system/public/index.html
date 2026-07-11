@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Support Desk — Digital Customer Support System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; padding:0; border:none; margin:0;">
+    <a class="brand" href="/">
+      <span class="dot"></span>
+      Support Desk
+    </a>
+    <nav>
+      <a href="#submit">New ticket</a>
+      <a href="#track">Track ticket</a>
+      <a href="#faq">FAQ</a>
+      <a href="/admin.html">Admin</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Digital Customer Support System</div>
+    <h1>Tell us what's wrong.<br>We'll signal back.</h1>
+    <p>Submit a ticket and get a tracking code instantly. Every ticket is logged, prioritized, and answered by a real agent.</p>
+  </section>
+
+  <div class="grid-2">
+
+    <!-- Submit ticket -->
+    <div id="submit" class="card">
+      <h2>Submit a ticket</h2>
+      <p class="hint">Fields marked required must be filled before sending.</p>
+
+      <form id="ticketForm">
+        <label for="name">Full name</label>
+        <input type="text" id="name" required />
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" required />
+
+        <div class="field-row">
+          <div>
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="general">General question</option>
+              <option value="technical">Technical issue</option>
+              <option value="billing">Billing</option>
+              <option value="account">Account</option>
+            </select>
+          </div>
+          <div>
+            <label>Priority</label>
+            <div class="priority-picker" id="priorityPicker">
+              <div class="priority-opt active" data-p="low"><div class="bar"></div>Low</div>
+              <div class="priority-opt" data-p="normal"><div class="bar"></div>Normal</div>
+              <div class="priority-opt" data-p="urgent"><div class="bar"></div>Urgent</div>
+            </div>
+          </div>
+        </div>
+
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" required />
+
+        <label for="message">Describe the issue</label>
+        <textarea id="message" required></textarea>
+
+        <button type="submit" class="btn-primary btn-block">Send ticket</button>
+      </form>
+
+      <div id="submitNotice" class="notice"></div>
+
+      <div id="submitResult" style="display:none; margin-top:20px; text-align:center;">
+        <p class="hint" style="margin-bottom:8px;">Your ticket code — save it to check status later</p>
+        <div class="result-code" id="resultCode"></div>
+      </div>
+    </div>
+
+    <!-- Track ticket -->
+    <div id="track" class="card">
+      <h2>Track a ticket</h2>
+      <p class="hint">Enter the code you received after submitting, e.g. <span class="ticket-code">TCK-1001</span>.</p>
+
+      <label for="trackCode">Ticket code</label>
+      <input type="text" id="trackCode" placeholder="TCK-1001" />
+      <button id="trackBtn" class="btn-primary btn-block">Look up ticket</button>
+
+      <div id="trackNotice" class="notice"></div>
+
+      <div id="ticketView" style="display:none; margin-top:22px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <span class="ticket-code" id="viewCode"></span>
+          <span class="pill" id="viewStatus"></span>
+        </div>
+        <div style="font-weight:600; margin-bottom:4px;" id="viewSubject"></div>
+        <div class="hint" style="margin:0 0 14px;" id="viewMeta"></div>
+
+        <div class="thread" id="viewThread"></div>
+
+        <label for="replyMessage" style="margin-top:20px;">Add a reply</label>
+        <textarea id="replyMessage" placeholder="Add more detail or follow up..."></textarea>
+        <button id="replyBtn" class="btn-ghost btn-block">Send reply</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq" class="card" style="margin-top:20px;">
+    <h2>Frequently asked questions</h2>
+    <p class="hint">Common questions answered before you need to wait for a reply.</p>
+    <div id="faqList"></div>
+  </div>
+
+  <div class="footer-note">Digital Customer Support System — base project</div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

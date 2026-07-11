@@ -1,0 +1,434 @@
+/* ==========================================================================
+   Digital Customer Support System — Design tokens
+   Concept: a quiet "control room" — dark console background, one signal
+   color for calm/urgent status, ticket codes styled like call signs.
+   ========================================================================== */
+
+:root {
+  --bg:        #12151C;
+  --surface:   #1A1F29;
+  --surface-2: #212836;
+  --border:    #2B3242;
+  --text:      #E8EAF0;
+  --text-dim:  #939AAB;
+  --accent:    #4C8DFF;      /* calm / informational signal */
+  --accent-dim:#2E4A85;
+  --urgent:    #FF6B57;      /* used sparingly: urgent priority + alerts */
+  --ok:        #37C77F;      /* resolved */
+  --warn:      #E8B23D;      /* in progress */
+
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body:    'Inter', 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', 'Consolas', monospace;
+
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(76,141,255,0.10), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(76,141,255,0.06), transparent 45%);
+}
+
+a { color: var(--accent); }
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ---- Top bar ------------------------------------------------------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 44px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(76,141,255,0.18);
+}
+
+.topbar nav a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.92rem;
+  margin-left: 22px;
+  transition: color 0.15s ease;
+}
+.topbar nav a:hover { color: var(--text); }
+
+/* ---- Hero ------------------------------------------------------------ */
+.hero {
+  padding: 8px 0 40px;
+}
+.hero .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+.hero p {
+  color: var(--text-dim);
+  max-width: 560px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---- Cards / surfaces -------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+
+.card + .card { margin-top: 20px; }
+
+.card h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.card .hint {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  margin: 0 0 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ---- Forms -------------------------------------------------------------- */
+label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  margin: 16px 0 6px;
+}
+label:first-of-type { margin-top: 0; }
+
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 13px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--accent);
+}
+textarea { resize: vertical; min-height: 100px; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+button, .btn {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.05s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+button:active { transform: translateY(1px); }
+
+.btn-primary { background: var(--accent); color: #0B1220; }
+.btn-primary:hover { filter: brightness(1.08); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-ghost:hover { border-color: var(--accent); }
+
+.btn-block { width: 100%; justify-content: center; margin-top: 20px; }
+
+/* ---- Priority signal strip (signature element) -------------------------- */
+.priority-picker {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+.priority-opt {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  position: relative;
+  background: var(--surface-2);
+}
+.priority-opt .bar {
+  height: 3px;
+  border-radius: 2px;
+  margin-bottom: 8px;
+  background: var(--border);
+}
+.priority-opt[data-p="low"] .bar { background: var(--ok); }
+.priority-opt[data-p="normal"] .bar { background: var(--accent); }
+.priority-opt[data-p="urgent"] .bar { background: var(--urgent); }
+.priority-opt.active {
+  color: var(--text);
+  border-color: currentColor;
+}
+.priority-opt.active[data-p="low"] { border-color: var(--ok); color: var(--ok); }
+.priority-opt.active[data-p="normal"] { border-color: var(--accent); color: var(--accent); }
+.priority-opt.active[data-p="urgent"] { border-color: var(--urgent); color: var(--urgent); }
+
+/* ---- Ticket code (call sign) --------------------------------------------- */
+.ticket-code {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.88rem;
+}
+
+/* ---- Status pill --------------------------------------------------------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pill::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pill.open        { color: var(--accent); background: rgba(76,141,255,0.12); }
+.pill.in_progress { color: var(--warn);   background: rgba(232,178,61,0.12); }
+.pill.resolved,
+.pill.closed       { color: var(--ok);     background: rgba(55,199,127,0.12); }
+
+.pill.urgent  { color: var(--urgent); background: rgba(255,107,87,0.12); }
+.pill.normal  { color: var(--accent); background: rgba(76,141,255,0.12); }
+.pill.low     { color: var(--ok);     background: rgba(55,199,127,0.12); }
+
+/* ---- FAQ ------------------------------------------------------------------ */
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.faq-item:last-child { border-bottom: none; }
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.faq-q .chev { color: var(--text-dim); transition: transform 0.15s ease; }
+.faq-item.open .chev { transform: rotate(45deg); color: var(--accent); }
+.faq-a {
+  display: none;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ---- Ticket thread --------------------------------------------------------- */
+.thread { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+.msg {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  max-width: 85%;
+}
+.msg.agent { align-self: flex-start; border-left: 3px solid var(--accent); }
+.msg.customer { align-self: flex-end; border-right: 3px solid var(--text-dim); }
+.msg .who { font-size: 0.72rem; color: var(--text-dim); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.msg .when { font-size: 0.7rem; color: var(--text-dim); margin-top: 6px; }
+
+/* ---- Notices --------------------------------------------------------------- */
+.notice {
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  margin-top: 14px;
+  display: none;
+}
+.notice.show { display: block; }
+.notice.success { background: rgba(55,199,127,0.1); color: var(--ok); border: 1px solid rgba(55,199,127,0.3); }
+.notice.error   { background: rgba(255,107,87,0.1); color: var(--urgent); border: 1px solid rgba(255,107,87,0.3); }
+
+/* ---- Result card (submitted ticket confirmation) --------------------------- */
+.result-code {
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+/* ---- Admin table ------------------------------------------------------------ */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 26px;
+}
+@media (max-width: 700px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.stat .n {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+.stat .label { color: var(--text-dim); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th {
+  text-align: left;
+  color: var(--text-dim);
+  font-weight: 500;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr.ticket-row { cursor: pointer; transition: background 0.1s ease; }
+tr.ticket-row:hover { background: var(--surface-2); }
+
+.filters { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.filter-chip {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.filter-chip.active { color: var(--accent); border-color: var(--accent); }
+
+.login-box { max-width: 380px; margin: 90px auto 0; }
+
+.modal-backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(8,10,15,0.7);
+  align-items: center; justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+.modal-backdrop.show { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-width: 560px;
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 26px;
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 6px;
+}
+.modal-close {
+  background: transparent; border: none; color: var(--text-dim);
+  font-size: 1.3rem; cursor: pointer; line-height: 1; padding: 4px;
+}
+
+.select-row { display: flex; gap: 10px; margin-top: 16px; }
+.select-row > div { flex: 1; }
+
+.footer-note {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  margin-top: 60px;
+}

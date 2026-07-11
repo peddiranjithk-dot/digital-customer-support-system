@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Support Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; padding:0; border:none; margin:0;">
+    <a class="brand" href="/">
+      <span class="dot"></span>
+      Support Desk <span style="color:var(--text-dim); font-weight:500; font-size:0.85rem;">/ admin</span>
+    </a>
+    <nav>
+      <a href="/">Customer site</a>
+      <a href="#" id="logoutLink" style="display:none;">Log out</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- Login -->
+  <div id="loginView">
+    <div class="card login-box">
+      <h2>Admin login</h2>
+      <p class="hint">Default password is <span class="ticket-code">admin123</span> — set the ADMIN_PASSWORD environment variable to change it.</p>
+      <label for="password">Password</label>
+      <input type="text" id="password" placeholder="Enter admin password" />
+      <button id="loginBtn" class="btn-primary btn-block">Log in</button>
+      <div id="loginNotice" class="notice"></div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashView" style="display:none;">
+    <section class="hero" style="padding-top:0;">
+      <div class="eyebrow">Control room</div>
+      <h1>Ticket queue</h1>
+      <p>All incoming tickets, sorted newest first. Click a row to reply or update its status.</p>
+    </section>
+
+    <div class="stats-row" id="statsRow"></div>
+
+    <div class="filters" id="filters">
+      <div class="filter-chip active" data-status="">All</div>
+      <div class="filter-chip" data-status="open">Open</div>
+      <div class="filter-chip" data-status="in_progress">In progress</div>
+      <div class="filter-chip" data-status="resolved">Resolved</div>
+      <div class="filter-chip" data-status="closed">Closed</div>
+    </div>
+
+    <div class="card" style="padding:0; overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>From</th>
+            <th>Subject</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Updated</th>
+          </tr>
+        </thead>
+        <tbody id="ticketTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Ticket detail modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="ticket-code" id="modalCode"></span>
+        <div style="font-weight:600; margin-top:8px; font-size:1.05rem;" id="modalSubject"></div>
+      </div>
+      <button class="modal-close" id="modalClose">&times;</button>
+    </div>
+    <div class="hint" id="modalMeta" style="margin:0 0 14px;"></div>
+
+    <div class="select-row">
+      <div>
+        <label for="modalStatus">Status</label>
+        <select id="modalStatus">
+          <option value="open">Open</option>
+          <option value="in_progress">In progress</option>
+          <option value="resolved">Resolved</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+      <div>
+        <label for="modalPriority">Priority</label>
+        <select id="modalPriority">
+          <option value="low">Low</option>
+          <option value="normal">Normal</option>
+          <option value="urgent">Urgent</option>
+        </select>
+      </div>
+    </div>
+    <button id="modalSave" class="btn-ghost btn-block">Save changes</button>
+
+    <div class="thread" id="modalThread" style="margin-top:22px;"></div>
+
+    <label for="modalReply" style="margin-top:20px;">Reply as agent</label>
+    <textarea id="modalReply" placeholder="Type your response..."></textarea>
+    <button id="modalReplyBtn" class="btn-primary btn-block">Send reply</button>
+  </div>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

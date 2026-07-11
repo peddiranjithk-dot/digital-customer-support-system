@@ -1,0 +1,14 @@
+{
+  "name": "digital-customer-support-system",
+  "version": "1.0.0",
+  "description": "A simple full-stack digital customer support / ticketing system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "express": "^4.19.2"
+  }
+}
